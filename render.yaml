@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: mulhim-triangle
+    runtime: static
+    buildCommand: echo "static site"
+    staticPublishPath: .

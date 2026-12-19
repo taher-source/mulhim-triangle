@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مثلث ملهم ناس</title>
+<meta name="claude:search" content="استشارة مقترحة لبنية منصة ملهم ناس على شكل مثلث: المحتوى في الرأس بأربعة مسارات، والدورات التدريبية في زاوية، والتفعيل المجتمعي في الزاوية الأخرى. صفحة عربية تفاعلية فيها مثلث يُنقر على زواياه، وحلقة متحركة تشرح رحلة الشاب من مشاهد إلى ملهم، ونموذج درس قصير، وسلّم مشاركة، ومراجع بحثية لبودكاست الرحالة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0E1733;--or:#F98603;--bg:light-dark(#ffffff,#0a1129);--ink:light-dark(#0E1733,#eef0f7);--soft:light-dark(#fff4e8,#151e3b);--mut:light-dark(#4a5270,#aeb5cc);--line:light-dark(#e8e2da,#27314f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Almarai,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+h3{font-size:clamp(21px,2.2vw,27px);font-weight:800}
+h4{font-size:18px;font-weight:800}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--or);margin-bottom:8px}
+.note{font-size:14px;color:var(--mut)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-top:28px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.logo{height:46px;width:auto}
+.hero .meta{font-size:14px;color:#c9cfe4}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero .lead{color:#d6dbec}
+.legend3{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.legend3 li{display:flex;gap:12px;align-items:baseline;font-size:16px;color:#e8ebf5}
+.legend3 b{color:var(--or);min-width:5.5em}
+.tri{width:100%;height:auto;display:block;max-height:560px}
+.tri .node{cursor:pointer}
+.tri .node circle{fill:#18234a;stroke:#3a4a80;stroke-width:2;transition:fill .2s}
+.tri .node text{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;font-size:22px;text-anchor:middle;pointer-events:none}
+.tri .node .sub{font-size:14px;font-weight:400;fill:#c9cfe4}
+.tri .node:hover circle{stroke:var(--or)}
+.tri .node.on circle{fill:var(--or);stroke:#fff}
+.tri .node.on .sub{fill:#fff}
+.tri .node:focus{outline:none}
+.tri .node:focus-visible circle{stroke:#fff;stroke-width:4}
+.tri .edge{stroke:var(--or);stroke-width:3;fill:none}
+.tri .elab{fill:#f5c58f;font-family:Almarai,sans-serif;font-size:15px;font-weight:700;text-anchor:middle}
+.tri .pill rect{fill:#0E1733;stroke:#56669e;stroke-width:1.5}
+.tri .pill text{fill:#dfe4f3;font-family:Almarai,sans-serif;font-size:13px;text-anchor:middle}
+.tri .pill line{stroke:#56669e;stroke-width:1.5;stroke-dasharray:3 3}
+.tri .pill.hot rect{stroke:var(--or);stroke-width:2.5}
+.tri .ctr{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;font-size:20px;text-anchor:middle}
+.tri .ctr2{fill:#aab3d3;font-family:Almarai,sans-serif;font-size:14px;text-anchor:middle}
+.tri .dot{fill:#fff;stroke:var(--or);stroke-width:4}
+.panel{background:#141e42;border:1px solid #2c3a6b;border-radius:14px;padding:18px 20px;margin-top:14px;min-height:170px}
+.panel h3{color:#fff;font-size:21px;margin-bottom:6px}
+.panel p{color:#d6dbec;margin-bottom:8px}
+.panel ul{margin:0;padding-inline-start:20px;color:#e3e7f3}
+.panel a{color:var(--or);font-weight:700}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:700;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;border:2px solid var(--or);background:var(--or);color:#0E1733}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+.hero button.ghost{color:#fff}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.idea{margin-top:clamp(24px,4vw,40px);padding-top:20px;border-top:1px solid #2c3a6b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.idea div b{display:block;color:var(--or);font-size:18px;margin-bottom:2px}
+.idea div{color:#d6dbec;font-size:15.5px}
+
+/* nav */
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;color:var(--mut)}
+nav.scroll a:hover{background:var(--soft);color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+
+/* content tracks */
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid var(--ink);margin:26px 0 8px}
+.tracks a{display:block;text-decoration:none;padding:16px 14px;border-inline-start:1px solid var(--line)}
+.tracks a:first-child{border-inline-start:0}
+.tracks a:hover{background:var(--soft)}
+.tracks small{display:block;color:var(--or);font-weight:800;font-size:14px}
+.tracks strong{display:block;font-size:19px;line-height:1.3}
+.tracks span{display:block;font-size:14.5px;color:var(--mut);margin-top:4px}
+.track{padding-top:clamp(30px,4vw,48px);margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.ref{background:var(--soft);border-radius:14px;padding:18px 20px}
+.ref h4{margin-bottom:6px}
+.ref p{font-size:15.5px;margin-bottom:6px}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.series div{border-top:3px solid var(--or);padding-top:10px}
+.series b{display:block;font-size:17px}
+.series span{font-size:15px;color:var(--mut)}
+.feeds{margin-top:16px;font-size:15.5px;background:var(--navy);color:#e6e9f4;border-radius:12px;padding:12px 16px}
+.feeds b{color:var(--or)}
+
+/* stacked bar timeline */
+.runbar{display:flex;width:100%;height:56px;border-radius:10px;overflow:hidden;margin:14px 0 8px}
+.runbar div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0E1733;padding:0 2px;text-align:center;line-height:1.2;border-inline-start:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.runkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;font-size:14.5px;color:var(--mut);margin:0;padding:0;list-style:none}
+.runkey b{color:var(--ink)}
+
+/* traveler */
+.star{background:var(--navy);color:#fff}
+.star .lead{color:#d6dbec}
+.star .note{color:#aab3d3}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2c3a6b;border-radius:14px;overflow:hidden;margin-top:22px}
+.refs div{background:#111a3a;padding:16px}
+.refs h4{color:#fff;font-size:17px;margin-bottom:4px}
+.refs p{font-size:14.5px;color:#c9cfe4;margin-bottom:8px}
+.refs em{display:block;font-style:normal;font-size:14.5px;color:#f5c58f}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0}
+.gap div{border-top:2px solid #3a4a80;padding-top:10px;color:#d6dbec;font-size:15.5px}
+.gap b{display:block;color:#fff;font-size:17px}
+.gap div.us{border-top:4px solid var(--or)}
+.gap div.us b{color:var(--or)}
+.concept{font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.55;max-width:44ch;margin:8px 0 22px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin:10px 0}
+.feat b{display:block;color:var(--or);font-size:18px;margin-bottom:2px}
+.feat p{color:#d6dbec;font-size:15.5px;margin:0}
+.feat small{display:block;color:#8f9ac0;font-size:13.5px;margin-top:4px}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.six div{background:#141e42;border-radius:12px;padding:14px 10px;text-align:center}
+.six b{display:block;font-size:16px;color:#fff}
+.six span{font-size:13.5px;color:#aab3d3}
+.route{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.route li{border-inline-start:3px solid var(--or);padding-block:4px;padding-inline-start:14px;color:#d6dbec;font-size:15px}
+.route b{display:block;color:#fff;font-size:17px}
+.star .runbar div{border-inline-start-color:var(--navy)}
+.star .runkey{color:#aab3d3}.star .runkey b{color:#fff}
+
+/* courses */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0}
+.flow div{flex:1 1 150px;background:var(--bg);border-radius:12px;padding:14px}
+.flow b{display:block;font-size:17px}
+.flow span{font-size:14.5px;color:var(--mut)}
+.flow i{flex:0 0 auto;align-self:center;font-style:normal;color:var(--or);font-weight:800;font-size:22px}
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:26px}
+.phone{background:#0E1733;border-radius:34px;padding:12px;box-shadow:0 18px 40px rgba(14,23,51,.25)}
+.screen{background:#1a2550;border-radius:24px;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between;padding:18px;color:#fff;overflow:hidden}
+.screen.tool{background:#fff4e8;color:#0E1733}
+.screen .kind{font-size:13px;font-weight:800;color:var(--or)}
+.screen h4{font-size:21px;margin:8px 0}
+.screen p{font-size:15px;margin:0}
+.screen .time{font-size:13px;color:#aab3d3}
+.screen.tool .time{color:#6b7290}
+.prog{display:flex;gap:4px;margin-bottom:12px}
+.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.screen.tool .prog i{background:rgba(14,23,51,.15)}
+.prog i.d{background:var(--or)!important}
+.screen .play{width:64px;height:64px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;margin:0 auto}
+.screen .play::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.box{background:#fff;border:1px dashed #e0b98a;border-radius:10px;padding:10px;font-size:14px;color:#6b7290;margin-top:10px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:14px}
+.tools div b{display:block;font-size:16px;color:var(--ink)}
+.tools div{font-size:15px;color:var(--mut)}
+
+/* activation */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:start;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:800;width:24%}
+.prog6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:10px}
+.prog6 div{padding:16px 0;border-bottom:1px solid var(--line)}
+.prog6 b{display:block;font-size:19px;margin-bottom:2px}
+.prog6 p{margin:0;font-size:15.5px;color:var(--mut)}
+.prog6 small{display:block;font-size:13.5px;color:var(--or);margin-top:4px;font-weight:700}
+.ladder{display:flex;align-items:flex-end;gap:8px;margin-top:20px}
+.ladder button{flex:1;border-radius:12px 12px 0 0;background:var(--soft);border:0;color:var(--ink);padding:10px 6px;min-height:0;display:flex;align-items:flex-end;justify-content:center;font-size:15px;line-height:1.3}
+.ladder button.on{background:var(--or);color:#0E1733}
+.ldet{background:var(--navy);color:#e6e9f4;border-radius:0 0 14px 14px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ldet b{display:block;color:var(--or);font-size:15px;margin-bottom:2px}
+.gets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gets span{background:var(--soft);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+.meas div{border-top:3px solid var(--ink);padding-top:10px}
+.meas b{display:block;font-size:17px}
+.meas span{font-size:15px;color:var(--mut)}
+
+/* money, phases */
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
+.money h4{border-bottom:2px solid var(--or);padding-bottom:6px}
+.money ul{margin:0;padding-inline-start:18px;font-size:15.5px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.phases div{padding:16px 18px;border-top:6px solid var(--or)}
+.phases div:nth-child(2){border-top-color:#f9b25e}
+.phases div:nth-child(3){border-top-color:#fcd7ab}
+.phases small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.phases b{display:block;font-size:19px;margin-bottom:6px}
+.phases ul{margin:0;padding-inline-start:18px;font-size:15.5px}
+ol.dec{margin:12px 0 0;padding-inline-start:22px;columns:2;column-gap:40px;font-size:17px}
+ol.dec li{break-inside:avoid;padding:6px 0}
+.src{columns:2;column-gap:40px;font-size:14.5px;margin:0;padding-inline-start:18px}
+.src li{break-inside:avoid;margin-bottom:6px}
+footer{background:var(--navy);color:#aab3d3;font-size:14px}
+
+@media(max-width:980px){
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+ .tracks,.series{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tracks a:nth-child(3){border-inline-start:0}
+ .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .six{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feat,.gap,.route{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .two,.idea,.prog6,.money,.phases,.meas,.sim,.ldet,.tools,.feat,.gap,.route,.refs{grid-template-columns:minmax(0,1fr)}
+ .six{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .runkey{grid-template-columns:minmax(0,1fr)}
+ .runbar div{font-size:0}
+ .sim .phone{max-width:280px;width:100%;margin-inline:auto}
+ ol.dec,.src{columns:1}
+ .ladder button{font-size:13px}
+ .flow i{display:none}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band" id="top">
+ <div class="in">
+  <div class="top">
+   <svg class="logo" role="img" aria-label="ملهم ناس" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.28 193.02">
+  <defs>
+    <style>
+      .lg1 {
+        fill: #f98603;
+      }
+
+      .lg2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <path class="lg2" d="M527.2,57.75c-2.66-2.26-5.9-3.4-9.73-3.4s-7.01.87-9.27,2.61c-2.87,2.13-4.31,5.27-4.31,9.4v10.45c0,.44-.15.81-.46,1.11-.35.35-.76.52-1.24.52h-12.87v-40.1h-7.9v38.47c0,.3-.13.68-.39,1.11-.35.35-.78.52-1.31.52h-11.75v-.85c.04-.48.07-.8.07-.98v-5.23c0-5.53-1.37-9.93-4.11-13.19-3.18-3.74-7.88-5.62-14.11-5.62-4.83,0-9.6,1.07-14.3,3.2v4.51c-1.74.74-3.18,1.87-4.31,3.4-1.44,2-2.16,4.4-2.16,7.18,0,1.48.2,2.87.59,4.18.43,1.39,1,2.53,1.7,3.4h-11.89c-.39,0-.72-.15-.98-.46-.3-.3-.46-.7-.46-1.18v-10.45c0-3.87-1.31-6.9-3.92-9.08-2.44-2-5.62-3-9.54-3-4.05.04-7.42,1.26-10.12,3.66-3.14,2.79-4.72,6.53-4.77,11.23,0,3.66.91,6.75,2.74,9.27h-1.11c-1.74,0-3.33.76-4.77,2.29-1.26,1.39-1.89,3.03-1.89,4.9v23.84h3.92l4.05-3.2v-19.53c0-1.09.54-1.63,1.63-1.63h8.62c2.26,0,4.18-.26,5.75-.78,1.18-.3,2.24-.85,3.2-1.63.74.78,1.52,1.37,2.35,1.76.83.44,1.85.65,3.07.65h18.16c2.26,0,3.87-.24,4.83-.72h.26c.96.48,2.35.72,4.18.72h16.33c1.44,0,2.72-.39,3.85-1.18.65-.52,1.2-1.02,1.63-1.5h.13l2.22,2.68h13.45c2.22,0,4.07-.89,5.55-2.68h.13l2.48,2.68h14.17c2,0,3.7-.7,5.09-2.09,2.09,2.7,4.94,4.05,8.56,4.05,4.09,0,7.42-1.59,9.99-4.77,2.66-3.26,3.98-7.38,3.98-12.34,0-5.27-1.68-9.34-5.03-12.21ZM410.04,77.73c-1.39.61-2.92.91-4.57.91-2.48,0-4.42-.79-5.81-2.38-1.39-1.59-2.09-3.8-2.09-6.63,0-2.61.65-4.71,1.96-6.3s3.05-2.38,5.22-2.38c1.61,0,2.9.52,3.85,1.57.96,1,1.44,2.29,1.44,3.85v11.36ZM443.74,75.67c-.87,1.2-2.02,1.86-3.46,1.99-1.44-.13-2.59-.78-3.46-1.96-.87-1.18-1.33-2.7-1.37-4.57,0-2.13.52-3.79,1.57-4.96.91-.91,2-1.37,3.27-1.37s2.39.5,3.26,1.5c1,1.13,1.5,2.74,1.5,4.83,0,1.83-.44,3.34-1.31,4.54ZM460.07,76.82c0,.44-.15.81-.46,1.11-.26.35-.68.52-1.24.52h-8.95c.7-.91,1.26-2.11,1.7-3.59.35-1.26.52-2.59.52-3.98,0-2.79-.72-5.18-2.16-7.18-1.79-2.39-4.25-3.79-7.38-4.18,2-.39,3.9-.59,5.68-.59,4.05,0,7.07,1,9.08,3,2.13,2.18,3.2,5.68,3.2,10.51v4.38ZM522.37,77.63c-1.31,1.81-2.98,2.71-5.03,2.71s-3.94-.87-5.55-2.61v-11.36c0-1.65.52-2.96,1.57-3.92.91-1,2.16-1.5,3.72-1.5,2.09,0,3.79.76,5.09,2.29,1.44,1.79,2.16,4.25,2.16,7.38,0,2.87-.65,5.21-1.96,7.02Z"/>
+      <g>
+        <path class="lg1" d="M244.48,78.45v6.66h-12.08v-6.66h12.08Z"/>
+        <g>
+          <path class="lg2" d="M305.35,76.82c0,1.09-.54,1.63-1.63,1.63h-12.28v-1.04c.04-.52.07-.91.07-1.18v-17.44h-7.97v18.03c0,1.09-.54,1.63-1.63,1.63h-12.34c.04-.61.07-1.55.07-2.81v-13.06h-7.97v14.24c0,1.09-.54,1.63-1.63,1.63h-16v6.66h18.55c2.22,0,4.05-.89,5.49-2.68h.2l2.48,2.68h13.72c2.22,0,4.05-.89,5.49-2.68h.2l2.42,2.68h13.72c1.96,0,3.62-.71,5-2.12,1.37-1.41,2.06-3.1,2.06-5.06v-22.86h-7.97v21.75Z"/>
+          <path class="lg2" d="M356.55,76.82c0,.44-.15.81-.46,1.11-.35.35-.76.52-1.24.52h-22.92c-.57,0-.98-.2-1.24-.59-.26-.26-.39-.61-.39-1.05v-38.47h-7.97v39.58c0,2.09.78,3.85,2.35,5.29,1.35,1.26,2.92,1.89,4.7,1.89h28.02c2.13,0,3.92-.83,5.36-2.48,1.13-1.44,1.7-3,1.7-4.7v-22.86h-7.9v21.75Z"/>
+        </g>
+        <path class="lg1" d="M360.47,40.7c1.18,0,2.18.41,3,1.24.83.83,1.24,1.83,1.24,3s-.41,2.11-1.24,2.94c-.83.83-1.83,1.24-3,1.24s-2.11-.41-2.94-1.24c-.83-.83-1.24-1.81-1.24-2.94s.41-2.18,1.24-3c.83-.83,1.81-1.24,2.94-1.24Z"/>
+      </g>
+    </g>
+    <g>
+      <g>
+        <polygon class="lg1" points="470.29 122.58 470.29 158.95 464.73 158.95 444.73 134.29 444.73 158.95 438.03 158.95 438.03 122.58 443.58 122.58 463.63 147.23 463.63 122.58 470.29 122.58"/>
+        <path class="lg1" d="M499.43,133.75c-2.18-1.94-5.3-2.91-9.35-2.91-2.23,0-4.36.3-6.4.89-2.03.59-3.82,1.45-5.35,2.6l2.55,4.73c1.08-.86,2.36-1.54,3.84-2.02,1.5-.49,3-.73,4.52-.73,2.36,0,4.12.53,5.28,1.58,1.16,1.06,1.74,2.54,1.74,4.45v.41h-7.22c-2.81,0-5.06.37-6.76,1.1-1.7.72-2.92,1.71-3.66,2.96-.74,1.24-1.11,2.66-1.11,4.21s.42,3.02,1.27,4.28c.85,1.27,2.06,2.25,3.61,2.97,1.56.71,3.37,1.06,5.46,1.06,2.49,0,4.54-.45,6.13-1.35,1.1-.62,1.97-1.42,2.6-2.39v3.37h6.14v-16.26c0-4.02-1.09-7-3.28-8.94ZM493.49,153.49c-1.27.73-2.69,1.09-4.28,1.09s-2.97-.34-3.9-1.03c-.93-.69-1.4-1.62-1.4-2.76,0-1.06.38-1.96,1.17-2.67.78-.72,2.25-1.06,4.44-1.06h6.75v3.22c-.59,1.42-1.51,2.49-2.78,3.22Z"/>
+        <path class="lg1" d="M519.65,159.31c-2.36,0-4.59-.3-6.7-.91-2.11-.61-3.81-1.34-5.09-2.21l2.49-4.94c1.25.8,2.74,1.45,4.47,1.95,1.73.5,3.48.75,5.25.75,2.01,0,3.47-.27,4.39-.81.92-.54,1.38-1.27,1.38-2.21,0-.76-.31-1.34-.94-1.74-.62-.4-1.44-.7-2.44-.91-1-.21-2.12-.4-3.35-.57-1.23-.17-2.46-.41-3.69-.7-1.23-.29-2.35-.73-3.35-1.3-1-.57-1.82-1.34-2.44-2.31-.62-.97-.94-2.27-.94-3.9,0-1.73.5-3.25,1.51-4.55,1-1.3,2.42-2.31,4.23-3.04,1.82-.73,3.98-1.09,6.47-1.09,1.84,0,3.71.22,5.64.65,1.92.43,3.52,1.03,4.81,1.79l-2.55,4.94c-1.28-.76-2.6-1.29-3.95-1.58-1.35-.29-2.68-.44-4-.44-1.94,0-3.39.29-4.36.86-.97.57-1.45,1.31-1.45,2.21,0,.83.31,1.46.94,1.87.62.42,1.44.74,2.44.96,1,.23,2.12.43,3.35.62,1.23.19,2.45.43,3.66.73,1.21.29,2.33.71,3.35,1.25,1.02.54,1.84,1.29,2.47,2.26.62.97.94,2.23.94,3.79,0,1.77-.51,3.28-1.53,4.55-1.02,1.26-2.46,2.25-4.31,2.96s-4.08,1.06-6.68,1.06Z"/>
+      </g>
+      <g>
+        <polygon class="lg2" points="266.04 158.95 266.04 134.8 254.15 154.85 251.08 154.85 239.13 135.17 239.13 158.95 232.69 158.95 232.69 122.58 238.25 122.58 252.68 146.67 266.88 122.58 272.43 122.58 272.54 158.95 266.04 158.95"/>
+        <path class="lg2" d="M308.55,131.2v27.75h-6.19v-3.55c-.81,1.01-1.82,1.82-3.02,2.46-1.79.97-3.77,1.46-5.92,1.46-2.36,0-4.43-.44-6.23-1.33-1.79-.89-3.21-2.24-4.24-4.06-1.02-1.82-1.53-4.12-1.53-6.88v-15.85h6.55v15.02c0,2.46.57,4.31,1.72,5.54,1.14,1.23,2.73,1.84,4.77,1.84,1.53,0,2.86-.31,4.01-.93,1.14-.62,2.02-1.57,2.64-2.81.62-1.24.93-2.79.93-4.62v-14.04h6.5Z"/>
+        <path class="lg2" d="M317.12,158.95v-38.55h6.44v38.55h-6.44Z"/>
+        <path class="lg2" d="M359.41,143.05v15.9h-6.5v-15.06c0-2.46-.57-4.3-1.71-5.5-1.15-1.22-2.78-1.82-4.88-1.82-1.53,0-2.88.31-4.06.93-1.17.62-2.08,1.54-2.73,2.78-.65,1.23-.96,2.78-.96,4.65v14.02h-6.45v-38.55h6.45v14.07c.78-.86,1.71-1.59,2.82-2.17,1.85-.97,4-1.46,6.43-1.46,2.25,0,4.24.43,5.95,1.3,1.71.86,3.08,2.19,4.1,4,1.02,1.79,1.53,4.1,1.53,6.9Z"/>
+        <path class="lg2" d="M367.72,158.95v-27.75h6.44v27.75h-6.44Z"/>
+        <path class="lg2" d="M429.09,143.05v15.9h-6.45v-15.06c0-2.46-.54-4.3-1.63-5.5-1.1-1.22-2.64-1.82-4.65-1.82-1.42,0-2.68.31-3.77.93-1.09.62-1.94,1.54-2.55,2.78-.6,1.23-.91,2.76-.91,4.59v14.08h-6.44v-15.06c0-2.46-.55-4.3-1.64-5.5-1.09-1.22-2.64-1.82-4.64-1.82-1.42,0-2.68.31-3.77.93-1.09.62-1.94,1.54-2.55,2.78-.61,1.23-.91,2.76-.91,4.59v14.08h-6.44v-27.75h6.17v3.51c.8-.97,1.78-1.77,2.94-2.41,1.78-.97,3.83-1.46,6.15-1.46,2.6,0,4.85.65,6.76,1.93,1.06.72,1.93,1.64,2.57,2.79.83-1.08,1.87-2,3.14-2.79,2.08-1.28,4.49-1.93,7.23-1.93,2.21,0,4.18.43,5.9,1.3,1.71.86,3.05,2.19,4.02,4,.97,1.79,1.46,4.1,1.46,6.9Z"/>
+        <path class="lg1" d="M370.91,118.52c1.18,0,2.18.41,3,1.24.83.83,1.24,1.83,1.24,3s-.41,2.11-1.24,2.94c-.83.83-1.83,1.24-3,1.24s-2.11-.41-2.94-1.24c-.83-.83-1.24-1.81-1.24-2.94s.41-2.18,1.24-3c.83-.83,1.81-1.24,2.94-1.24Z"/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <path class="lg1" d="M106.89,38.47v17.89c-7.21,3.07-13.18,7.76-17.86,14.07-5.95,8.3-8.93,18.23-8.93,29.77,0,6.14.81,11.91,2.44,17.32,1.8,5.78,4.14,10.47,7.04,14.08h-26.53v27.6h43.31c9.38,0,16.05-.99,20.03-2.98h1.08c3.97,1.99,9.75,2.98,17.32,2.98h67.67c.22,0,.45,0,.68,0V38.47h-106.24ZM141,120.1c-3.61,4.96-8.4,7.71-14.35,8.25-5.95-.54-10.74-3.25-14.34-8.12-3.61-4.87-5.51-11.18-5.69-18.95,0-8.84,2.16-15.7,6.5-20.57,3.78-3.78,8.3-5.68,13.53-5.68s9.92,2.07,13.54,6.22c4.14,4.7,6.22,11.36,6.22,20.03,0,7.58-1.8,13.85-5.41,18.82ZM208.67,124.83c0,1.8-.64,3.34-1.9,4.6-1.08,1.45-2.8,2.17-5.14,2.17h-37.09c2.89-3.79,5.23-8.76,7.04-14.89,1.44-5.23,2.17-10.74,2.17-16.51,0-11.55-2.98-21.47-8.93-29.77-7.41-9.92-17.6-15.7-30.59-17.32,8.3-1.63,16.15-2.44,23.55-2.44,16.77,0,29.31,4.15,37.62,12.45,8.84,9.02,13.27,23.54,13.27,43.58v18.13Z"/>
+    <rect class="lg2" x="63.04" y="38.35" width="18.88" height="18.88"/>
+    <rect class="lg1" x="66.8" y="38.35" width="11.36" height="11.36" rx="5.68" ry="5.68"/>
+  </g>
+</svg>
+   <span class="meta">استشارة مقترحة من CoExpert · ديسمبر 2026</span>
+  </div>
+  <div class="hgrid">
+   <div>
+    <h1>ملهم ناس لا تعرض الملهمين فقط، بل تصنعهم</h1>
+    <p class="lead">نقترح أن تُبنى المنصة على مثلث: محتوى يلفت الشاب إلى الإلهام، ودورات تعطيه أدوات الملهم، وتفعيل مجتمعي يحوّل ما تعلّمه إلى مشروع يراه الناس. وكل زاوية تغذي الأخرى، فتدور الحلقة.</p>
+    <ul class="legend3">
+     <li><b>الرأس</b>المحتوى: أربعة مسارات تجذب وتلهم.</li>
+     <li><b>اليسار</b>الدورات: تعلّم قصير يتحول إلى تطبيق.</li>
+     <li><b>اليمين</b>التفعيل المجتمعي: مشاريع إلهام في المجتمع.</li>
+    </ul>
+    <p class="note" style="color:#aab3d3;margin-top:16px">انقر أي زاوية في المثلث لتقرأ دورها، أو شغّل الحلقة لترى رحلة شاب واحد عبر الزوايا الثلاث.</p>
+   </div>
+   <div>
+    <svg class="tri" id="tri" viewBox="0 0 600 560" role="group" aria-label="مثلث ملهم ناس">
+     <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F98603"/></marker>
+      <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a5c"/><stop offset="1" stop-color="#121b3f"/></linearGradient>
+     </defs>
+     <path d="M300,70 L70,470 L530,470 Z" fill="url(#tg)" stroke="#2c3a6b" stroke-width="2"/>
+     <path class="edge" d="M262,136 L118,386" marker-end="url(#ar)"/>
+     <path class="edge" d="M142,470 L458,470" marker-end="url(#ar)"/>
+     <path class="edge" d="M482,386 L338,136" marker-end="url(#ar)"/>
+     <text class="elab" x="150" y="250" transform="rotate(-60 150 250)">يجذب إلى التعلّم</text>
+     <text class="elab" x="300" y="502">يتحوّل التعلّم إلى أثر</text>
+     <text class="elab" x="450" y="250" transform="rotate(60 450 250)">يعود الأثر قصة تُروى</text>
+     <text class="ctr" x="300" y="330">الإنسان الملهم</text>
+     <text class="ctr2" x="300" y="356">مشاهد اليوم، ملهم الغد</text>
+     <g id="pills"></g>
+     <g class="node" data-k="content" tabindex="0" role="button" aria-label="رأس المثلث: المحتوى">
+      <circle cx="300" cy="70" r="62"/><text x="300" y="68">المحتوى</text><text class="sub" x="300" y="92">أربعة مسارات</text>
+     </g>
+     <g class="node" data-k="courses" tabindex="0" role="button" aria-label="الزاوية اليسرى: الدورات">
+      <circle cx="70" cy="470" r="62"/><text x="70" y="468">الدورات</text><text class="sub" x="70" y="492">أدوات الملهم</text>
+     </g>
+     <g class="node" data-k="act" tabindex="0" role="button" aria-label="الزاوية اليمنى: التفعيل المجتمعي">
+      <circle cx="530" cy="470" r="62"/><text x="530" y="468">التفعيل</text><text class="sub" x="530" y="492">أثر في المجتمع</text>
+     </g>
+     <circle class="dot" id="dot" cx="300" cy="70" r="11" style="display:none"/>
+    </svg>
+    <div class="panel" id="panel" aria-live="polite">
+     <h3>الفكرة في جملة</h3>
+     <p>الشاب يدخل من المحتوى لأنه ممتع، ويبقى لأن الدورة تعطيه شيئاً يطبقه، ويعود لأن مشروعه صار قصة تُروى على المنصة نفسها.</p>
+    </div>
+    <div class="ctl">
+     <button id="play" type="button">شغّل الحلقة</button>
+     <button id="next" type="button" class="ghost">الخطوة التالية</button>
+     <button id="reset" type="button" class="ghost">البداية</button>
+    </div>
+   </div>
+  </div>
+  <div class="idea">
+   <div><b>المحتوى يلفت</b>ريلز، وبودكاست شبابي، وبودكاست رحالة، ومعرفة ومجتمع: أبواب مجانية تصل إلى الشباب حيث هم.</div>
+   <div><b>الدورات تبني</b>مقاطع عمودية مدتها 3 دقائق على الموقع، وبعد كل مقطع أداة تطبيق، وفي آخرها مشروع صغير.</div>
+   <div><b>التفعيل يطلق</b>تحديات وفرق ونوادٍ ومنح بذرة، مربوطة بأهداف التنمية المستدامة وأولويات الدول والجهات.</div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="أقسام الصفحة">
+ <a href="#content">المحتوى</a><a href="#t1">الريلز</a><a href="#t2">بودكاست الشباب</a><a href="#t3">الرحالة الملهم</a><a href="#t4">المعرفة والمجتمع</a><a href="#courses">الدورات</a><a href="#act">التفعيل المجتمعي</a><a href="#money">الدخل</a><a href="#phases">المراحل</a><a href="#decide">القرارات</a><a href="#src">المصادر</a>
+</nav>
+
+<section class="band" id="content">
+ <div class="in">
+  <span class="tag">رأس المثلث</span>
+  <h2>المحتوى يفتح الباب بأربعة مسارات</h2>
+  <p class="lead">كل مسار يخدم غرضاً مختلفاً: الريلز توسّع الوصول، والبودكاست الشبابي يبني الألفة، وبودكاست الرحالة يصنع التميز، والمعرفة تمنح المصداقية وتجمع المجتمع.</p>
+  <div class="tracks">
+   <a href="#t1"><small>المسار 1</small><strong>ريلز التوعية بالإلهام</strong><span>للوصول: شخصية ثابتة ومؤثرون</span></a>
+   <a href="#t2"><small>المسار 2</small><strong>بودكاست الشباب</strong><span>للألفة: ثلاثة مقدمين وضيف ملهم</span></a>
+   <a href="#t3"><small>المسار 3</small><strong>الرحالة الملهم</strong><span>للتميز: رحلات إلى صنّاع الأثر</span></a>
+   <a href="#t4"><small>المسار 4</small><strong>المعرفة والمجتمع</strong><span>للمصداقية: بحوث ومجتمع عالمي</span></a>
+  </div>
+
+  <div class="track" id="t1">
+   <span class="tag">المسار 1</span>
+   <h3>ريلز التوعية: قصة كاملة في أقل من دقيقة</h3>
+   <div class="two">
+    <div>
+     <div class="ref">
+      <h4>المرجع: blinx</h4>
+      <p>منصة إعلامية رقمية انطلقت من دبي في مارس 2023 لجيل الشباب في المنطقة العربية. شعارها «محتوى أكثر، صخب أقل»، ولديها نحو 5.4 مليون متابع على إنستغرام (ديسمبر 2026)، وتنتج أكثر من 50 قصة يومياً بحسب NewscastStudio (2024).</p>
+      <p><b>ما نأخذه:</b> القصة الكاملة في مقطع عمودي قصير، وإيقاع سريع، ونص على الشاشة يُفهم بلا صوت، ولغة الشباب لا لغة المنابر.</p>
+     </div>
+     <div class="feeds"><b>ما يغذيه في المثلث:</b> كل ريل ينتهي بباب واحد: دورة قصيرة، أو حلقة كاملة، أو تحدٍّ مفتوح.</div>
+    </div>
+    <ul class="clean">
+     <li><b>شخصية أساسية ثابتة.</b> وجه للمنصة من عمر الجمهور، راوٍ فضولي يسأل ويجرّب، لا واعظ يوجّه. تتكرر الشخصية حتى يعرفها الجمهور ويتابعها لذاتها.</li>
+     <li><b>تفعيل المؤثرين بقالب واحد.</b> كل مؤثر ينتج ريلاً مشتركاً بعنوان «قصة ألهمتني» بالقالب البصري نفسه، فيُنسب الإلهام إلى المنصة لا إلى المؤثر وحده. وهذا يعالج ضعفاً ظهر في التجربة الحالية: الاعتماد على ترند المشهور.</li>
+     <li><b>إيقاع منتظم.</b> نقترح 4 إلى 5 ريلات في الأسبوع، وسلسلة لكل يوم يعرفها الجمهور.</li>
+    </ul>
+   </div>
+   <div class="series">
+    <div><b>ملهم في دقيقة</b><span>شخص واحد وفكرة واحدة غيّرت حوله شيئاً.</span></div>
+    <div><b>كيف بدأ؟</b><span>أول خطوة صغيرة لشخص يعرفه الشباب.</span></div>
+    <div><b>جرّبتها أسبوعاً</b><span>الشخصية تجرّب عادة ملهم وتنقل النتيجة بصدق.</span></div>
+    <div><b>لقطة من الطريق</b><span>أقوى دقيقة من البودكاستين، تقود إلى الحلقة.</span></div>
+   </div>
+  </div>
+
+  <div class="track" id="t2">
+   <span class="tag">المسار 2</span>
+   <h3>بودكاست الشباب: ثلاثة أصدقاء وضيف ملهم</h3>
+   <div class="two">
+    <div>
+     <div class="ref">
+      <h4>المرجع: للرجال فقط (Men Only)</h4>
+      <p>بودكاست عربي على يوتيوب وإنستغرام، لديه 557 ألف متابع على إنستغرام (ديسمبر 2026). يقوم على مقدمين ثابتين يستضيفون ضيفاً، وتُقطّع حلقاته إلى مقاطع قصيرة.</p>
+      <p><b>ما نأخذه:</b> جلسة أصدقاء لا مقابلة رسمية؛ الضحك والاختلاف بين المقدمين يجعلان الحكمة تصل بلا وعظ.</p>
+     </div>
+     <div class="feeds"><b>ما يغذيه في المثلث:</b> كل حلقة تُقطّع إلى 6 ريلات أو أكثر للمسار الأول، والضيف المناسب يتحول إلى مدرب دورة قصيرة في الزاوية اليسرى.</div>
+    </div>
+    <ul class="clean">
+     <li><b>الفضولي.</b> يسأل السؤال الذي يخجل منه الجمهور: كم خسرت؟ هل فكرت أن تستسلم؟</li>
+     <li><b>الواقعي.</b> يشكك ويطلب الدليل، فيحمي البرنامج من المبالغة والتمجيد.</li>
+     <li><b>خفيف الظل.</b> يكسر الجدية ويقرّب الضيف من الشاب العادي.</li>
+     <li><b>الضيف ملهم لا مشهور بالضرورة.</b> قد يكون رائد أعمال، أو رياضياً، أو طالباً عمره 15 سنة بدأ مبادرة في مدرسته.</li>
+    </ul>
+   </div>
+   <h4 style="margin-top:24px">مسار الحلقة المقترح (نحو 50 دقيقة)</h4>
+   <div class="runbar" id="run2"></div>
+   <ul class="runkey" id="key2"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band star" id="t3">
+ <div class="in">
+  <span class="tag">المسار 3 · المسار الذي نتميز به</span>
+  <h2>الرحالة الملهم: رحلة إلى من غيّروا مجتمعاتهم، ثم عودة بالفكرة</h2>
+  <p class="lead">بحثنا في ثمانية نماذج عالمية وعربية تجمع السفر بالناس الملهمين. لكل منها قوة نأخذها، ولا يجمع أي منها الحلقة كاملة: رحلة، فشخص صنع أثراً، فاختبار لفكرته، فنقلها إلى مجتمع المشاهد.</p>
+
+  <div class="refs" id="refs"></div>
+
+  <div class="gap">
+   <div><b>سفر وترفيه</b>جو حطاب وYes Theory: رحلات مبهرة يتابعها الملايين، لكن المشاهد يبقى متفرجاً.</div>
+   <div><b>قصص وأفكار بلا طريق للمشاهد</b>Humans of New York وPeople Fixing the World: قصص مؤثرة أو أفكار مختبرة، ولا خطوة يأخذها المشاهد بعدها.</div>
+   <div class="us"><b>ملهم ناس: رحلة تنتهي بفعل</b>نأخذ دهشة الرحلة، وعمق القصة، وصدق الاختبار، ونضيف ما ينقص الجميع: فكرة يحملها الشباب إلى مدنهم.</div>
+  </div>
+
+  <span class="tag">الفكرة المقترحة · اسم العمل: «رحّالة ملهم»</span>
+  <p class="concept">رحالة عربي يجوب العالم بحثاً عن أشخاص غيّروا مجتمعاتهم بفكرة، فيعيش معهم يوماً، ويختبر فكرتهم، ثم يحملها إلى الشباب العرب ليجربوها في أحيائهم ومدارسهم وجامعاتهم.</p>
+
+  <h3 style="color:#fff">ست ميزات تجعله مختلفاً</h3>
+  <div class="feat">
+   <div><b>رفيق الرحلة</b><p>شاب أو شابة من مجتمع ملهم يرافق الرحالة في كل رحلة، ويُختار من الفائزين في «تحدي ملهم». فالمشاهد يرى نفسه في الرحلة.</p><small>مأخوذ من Yes Theory</small></div>
+   <div><b>يوم كامل لا مقابلة</b><p>يبدأ الرحالة من يوم الضيف العادي: سوقه وطعامه وطريقه إلى عمله، ثم يجلس للحوار الطويل.</p><small>مأخوذ من Parts Unknown</small></div>
+   <div><b>سؤال الاختبار</b><p>كل حلقة تسأل: هل نجحت الفكرة فعلاً؟ ويجيب الناس الذين استفادوا منها، لا صاحبها وحده.</p><small>مأخوذ من People Fixing the World</small></div>
+   <div><b>حقيبة النسخة المحلية</b><p>تنتهي كل حلقة بخطوات واضحة لتطبيق الفكرة في حي أو مدرسة أو جامعة، تُحمَّل من المنصة.</p><small>إضافة ملهم ناس</small></div>
+   <div><b>الجمهور يختار الوجهة</b><p>يقترح الجمهور القصة التالية ويصوّت عليها، فيصبح شريكاً في الرحلة قبل أن تبدأ.</p><small>إضافة ملهم ناس</small></div>
+   <div><b>العودة بعد عام</b><p>حلقة متابعة تعرض ما صنعه الشباب العرب بالفكرة، وتعيد بعضهم إلى صاحبها الأصلي.</p><small>إضافة ملهم ناس</small></div>
+  </div>
+
+  <h3 style="color:#fff;margin-top:34px">رحلة واحدة، ستة منتجات</h3>
+  <p class="lead">كلفة الرحلة الواحدة تتوزع على المثلث كله، وهذا ما يجعلها جذابة للراعي.</p>
+  <div class="six">
+   <div><b>حلقة طويلة</b><span>45 إلى 60 دقيقة، صورة وصوت</span></div>
+   <div><b>فيلم قصير</b><span>10 إلى 12 دقيقة للمنصات</span></div>
+   <div><b>8 ريلات</b><span>تغذي المسار الأول</span></div>
+   <div><b>دفتر الرحلة</b><span>مقال للمسار الرابع</span></div>
+   <div><b>وحدة دورة</b><span>«أدوات من الطريق»</span></div>
+   <div><b>حقيبة تحدٍّ</b><span>للتفعيل المجتمعي</span></div>
+  </div>
+
+  <h3 style="color:#fff;margin-top:34px">مسار الحلقة الطويلة (نحو 55 دقيقة)</h3>
+  <div class="runbar" id="run3"></div>
+  <ul class="runkey" id="key3"></ul>
+
+  <h3 style="color:#fff;margin-top:34px">أمثلة لاتجاه الموسم الأول</h3>
+  <ul class="route">
+   <li><b>رواندا</b>«أوموغاندا»: يوم عمل مجتمعي يشارك فيه الناس آخر سبت من كل شهر.</li>
+   <li><b>اليابان</b>بلدة كاميكاتسو التي أعلنت هدف «صفر نفايات» في 2003، وتفرز نفاياتها في عشرات الفئات.</li>
+   <li><b>المغرب</b>أحمد زينون، «صانع الأمل الأول» في 2025، ومبادرته لرعاية أطفال مرض جفاف الجلد المصطبغ.</li>
+   <li><b>بنغلاديش</b>فكرة الإقراض الصغير التي بدأها محمد يونس، الحائز على نوبل للسلام 2006.</li>
+   <li><b>كينيا</b>حركة الحزام الأخضر لزراعة الأشجار التي أسستها وانغاري ماثاي، الحائزة على نوبل 2004.</li>
+   <li><b>محطة يختارها الجمهور</b>قصة عربية يرشحها المجتمع ويصوّت عليها قبل الموسم.</li>
+  </ul>
+  <p class="note" style="margin-top:14px">أمثلة لتوضيح الاتجاه، تُحسم بعد بحث ميداني وتأكيد الوصول إلى الضيوف. واسم البرنامج مقترح عمل، ومعه بدائل: «على الطريق»، و«تحفة الناس» استلهاماً من «تحفة النظار» لابن بطوطة.</p>
+ </div>
+</section>
+
+<section class="band" id="t4">
+ <div class="in">
+  <span class="tag">المسار 4</span>
+  <h3>المعرفة والمجتمع: مرجع الإلهام العربي وبيت محبيه</h3>
+  <div class="two">
+   <ul class="clean">
+    <li><b>مقالات «دفتر الرحلة».</b> كل رحلة ولقاء يتحولان إلى مقال مكتوب بعمق، يُقرأ ويُبحث عنه ويبقى.</li>
+    <li><b>ملخصات البحوث.</b> ما يقوله العلم عن الإلهام: كيف يُقاس، ومتى يتحول إلى فعل. ومن المراجع مقياس الإلهام الذي طوّره الباحثان ثراش وإليوت (2003).</li>
+    <li><b>تقرير سنوي: حالة الإلهام عند الشباب العربي.</b> استبيان بشراكة جامعات، يمنح المنصة صوتاً في الإعلام وأمام الجهات والرعاة.</li>
+   </ul>
+   <ul class="clean">
+    <li><b>مجتمع عالمي لمحبي الإلهام.</b> عضوية مجانية للبداية، ومزايا أعمق ضمن الاشتراك.</li>
+    <li><b>دوائر بحسب المجال والمدينة.</b> رياضة، وريادة، وفن، وعلم، وخدمة مجتمع؛ ولقاء شهري مفتوح مع ضيف.</li>
+    <li><b>سفراء في الجامعات والمدارس.</b> وهم أنفسهم نواة النوادي في زاوية التفعيل.</li>
+   </ul>
+  </div>
+  <div class="feeds"><b>ما يغذيه في المثلث:</b> المعرفة تعطي المحتوى عمقاً، والتقرير السنوي يقيس أثر الزاوية اليمنى، والمجتمع هو الخزان الذي تخرج منه فرق التحديات.</div>
+ </div>
+</section>
+
+<section class="band" id="courses" style="background:var(--soft)">
+ <div class="in">
+  <span class="tag">الزاوية اليسرى</span>
+  <h2>دورات تُشاهد كالريلز وتُطبَّق كالتمرين</h2>
+  <p class="lead">نحافظ على الدورات الحالية، ونضيف شكلاً جديداً: الدورة مقسّمة إلى محاور، والمحور إلى مقاطع عمودية مدة كل منها 3 دقائق، تُنشر على موقع المنصة لا على منصات التواصل، وبعد كل مقطع أداة تطبيق. الهدف أن يخرج المتعلم بشيء فعله، لا بشيء شاهده.</p>
+  <div class="flow">
+   <div><b>الدورة</b><span>موضوع واحد، مثل: كيف تبدأ مبادرتك الأولى</span></div><i>←</i>
+   <div><b>4 إلى 6 محاور</b><span>كل محور خطوة في التحول</span></div><i>←</i>
+   <div><b>مقاطع 3 دقائق</b><span>عمودية، على الموقع فقط</span></div><i>←</i>
+   <div><b>أداة بعد كل مقطع</b><span>3 إلى 5 دقائق تطبيق</span></div><i>←</i>
+   <div><b>مشروع أثر صغير</b><span>ينقل المتعلم إلى التفعيل</span></div>
+  </div>
+  <p>لماذا هذا الطول؟ دراسة على 4,198 متعلماً نشرتها مجلة Research in Learning Technology وجدت أن أنسب طول للفيديو التعليمي بين 5 و8 دقائق. فنجعل المقطع 3 دقائق مشاهدة، والأداة بعده 3 إلى 5 دقائق عمل، فتكون وحدة التعلم كاملة في حدود 8 دقائق. ونختبر ذلك في الدورة التجريبية الأولى قبل التعميم.</p>
+
+  <div class="sim">
+   <div class="phone"><div class="screen" id="screen"></div></div>
+   <div>
+    <h3>جرّب محوراً من دورة</h3>
+    <p>مثال توضيحي من دورة «ابدأ مبادرتك الأولى»، محور «لماذا نؤجل؟». تنقّل بين الشاشات لترى كيف يتناوب المقطع والأداة.</p>
+    <div class="ctl"><button id="sprev" type="button" class="ghost">السابق</button><button id="snext" type="button">التالي</button></div>
+    <p class="note" id="scount" style="margin-top:10px"></p>
+    <h4 style="margin-top:20px">أدوات التطبيق بعد المقاطع</h4>
+    <div class="tools">
+     <div><b>سؤال تأمل</b>سطر واحد يربط الفكرة بحياة المتعلم.</div>
+     <div><b>تحدّي 24 ساعة</b>فعل صغير يُنجز اليوم ويُبلّغ عنه.</div>
+     <div><b>قالب عمل</b>خطة أو خريطة تُملأ وتُحفظ في الملف.</div>
+     <div><b>اختبار سريع</b>3 أسئلة تثبّت الفكرة.</div>
+     <div><b>مهمة مع صديق</b>التعلم يصير حديثاً ومشاركة.</div>
+     <div><b>مساعد ذكي</b>يقرأ إجابة المتعلم ويرد عليها.</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="series" style="margin-top:34px">
+   <div><b>دورة مسار</b><span>4 أسابيع، تنتهي بمشروع أثر وشهادة.</span></div>
+   <div><b>دورة قصيرة</b><span>ساعة واحدة، مهارة واحدة.</span></div>
+   <div><b>تحدّي 7 أيام</b><span>مقطع وأداة كل يوم، يناسب المواسم مثل رمضان.</span></div>
+   <div><b>أدوات من الطريق</b><span>دروس من ضيوف الرحالة والبودكاست.</span></div>
+  </div>
+  <div class="feeds"><b>ما يغذيه في المثلث:</b> المقاطع ملك الدورة ولا تُنشر على منصات التواصل، فتبقى قيمة الاشتراك؛ والريلز العامة إعلان لها. ومشروع الأثر في آخر كل دورة هو بوابة الزاوية اليمنى.</div>
+ </div>
+</section>
+
+<section class="band" id="act">
+ <div class="in">
+  <span class="tag">الزاوية اليمنى</span>
+  <h2>التفعيل المجتمعي: ما يتعلمه الشباب يصير مشاريع يراها الناس</h2>
+  <p class="lead">هذه الزاوية تجعل ملهم ناس شريكاً للدول والمنظمات لا منصة محتوى فقط. لذلك بنيناها على ما تطلبه الأطر الدولية والوطنية وجهات القطاع الثالث من برامج الشباب، ثم صممنا برامج تجيب عنه.</p>
+
+  <h3 style="margin-top:24px">ما تطلبه الجهات، وما تقدمه ملهم ناس</h3>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>الإطار</th><th>ما يطلبه</th><th>ما تقدمه ملهم ناس</th></tr></thead>
+    <tbody id="fw"></tbody>
+   </table>
+  </div>
+
+  <h3 style="margin-top:36px">ستة برامج للتفعيل</h3>
+  <div class="prog6" id="prog6"></div>
+
+  <h3 style="margin-top:36px">سلّم المشاركة: من مشاهد إلى ملهم</h3>
+  <p>انقر كل درجة لترى ما يفعله الشاب فيها، وما تقدمه المنصة، وما يكسبه.</p>
+  <div class="ladder" id="ladder" role="tablist" aria-label="درجات المشاركة"></div>
+  <div class="ldet" id="ldet" aria-live="polite"></div>
+
+  <h3 style="margin-top:36px">مقابل وقت الشاب: قيمة حقيقية، لا تطوع مجاني فقط</h3>
+  <p>تقرير «Generation G» من مركز النهضة العربية للديمقراطية والتنمية (فبراير 2026) نقل أن الشباب الأردنيين يتوقعون مقابل وقتهم مهارات وموارد واعترافاً، وانتقد استغلالهم بالتطوع غير المأجور. لذلك يكسب كل مشارك شيئاً واحداً على الأقل من هذه القائمة:</p>
+  <div class="gets"><span>مهارة موثقة بشهادة</span><span>ساعات خدمة مجتمع معتمدة</span><span>ظهور في محتوى المنصة</span><span>منحة بذرة لمشروعه</span><span>مرافقة الرحالة</span><span>شبكة مرشدين</span></div>
+
+  <h3 style="margin-top:36px">كيف نقيس الأثر</h3>
+  <div class="meas">
+   <div><b>ما أنجزناه</b><span>عدد الفرق والمشاريع والساعات والمشاركين، موزعة على المدن والجامعات والمدارس.</span></div>
+   <div><b>ما تغيّر في الشاب</b><span>مهارات التعاطف والعمل الجماعي والقيادة قبل التحدي وبعده، بمقياس الإلهام وإطار أشوكا.</span></div>
+   <div><b>ما تغيّر في المجتمع</b><span>المستفيدون من كل مشروع، وما استمر منه بعد 6 أشهر، مربوطاً بالهدف التنموي الذي يخدمه.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="money" style="background:var(--soft)">
+ <div class="in">
+  <span class="tag">الدخل</span>
+  <h2>كل زاوية مصدر دخل، والتمويل رعايات وعقود لا تبرعات</h2>
+  <div class="money">
+   <div><h4>المحتوى</h4><ul><li>رعاية سلسلة أو موسم كامل من الرحالة</li><li>رعاية حلقات بودكاست الشباب</li><li>محتوى مشترك مع العلامات التجارية بقالب المنصة</li></ul></div>
+   <div><h4>الدورات</h4><ul><li>اشتراك سنوي يفتح المكتبة كلها</li><li>بيع الدورة منفردة وإهداؤها</li><li>باقات للمدارس والجامعات والشركات</li></ul></div>
+   <div><h4>التفعيل</h4><ul><li>برامج بعقود مع الوزارات والمنظمات الأممية</li><li>رعاية تحدي ملهم والملتقى السنوي</li><li>منح البذرة ضمن المسؤولية الاجتماعية للشركات</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:16px">الأرقام والأسعار تُبنى في خطة الدخل بعد اعتماد المثلث، على ضوء الأرقام الفعلية للمنصة.</p>
+ </div>
+</section>
+
+<section class="band" id="phases">
+ <div class="in">
+  <span class="tag">المراحل</span>
+  <h2>نبدأ بما يُنتج بسرعة، ونبني التميز على نجاحه</h2>
+  <div class="phases">
+   <div><small>المرحلة 1 · رمضان 2027</small><b>إشعال المحتوى</b><ul><li>الشخصية الأساسية وسلاسل الريلز</li><li>موسم أول من بودكاست الشباب</li><li>دورتان بالشكل الجديد، وتحدّي 7 أيام رمضاني</li></ul></div>
+   <div><small>المرحلة 2 · منتصف 2027</small><b>إطلاق الرحالة</b><ul><li>الموسم الأول برعاية رئيسية</li><li>نوادي ملهم في الجامعات مع بداية العام الدراسي</li><li>مكتبة «أدوات من الطريق»</li></ul></div>
+   <div><small>المرحلة 3 · نهاية 2027 وما بعدها</small><b>الأثر والشراكات</b><ul><li>«تحدي ملهم» الأول وملتقاه السنوي</li><li>التقرير الأول عن حالة الإلهام</li><li>عقود برامج مع الجهات الحكومية والدولية</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">توقيت مقترح يُضبط بعد قرار المؤسس وحجم الرعايات المتاحة.</p>
+ </div>
+</section>
+
+<section class="band" id="decide" style="background:var(--navy);color:#fff">
+ <div class="in">
+  <span class="tag">القرارات المطلوبة</span>
+  <h2>ستة قرارات تحرّك المثلث</h2>
+  <ol class="dec">
+   <li>اعتماد المثلث بنيةً للمنصة، وترتيب المراحل الثلاث.</li>
+   <li>اختيار الشخصية الأساسية للريلز، وأول خمسة مؤثرين للتفعيل.</li>
+   <li>اختيار المقدمين الثلاثة لبودكاست الشباب: شباب فقط كما في المرجع، أم فريق مختلط، أم نسختان.</li>
+   <li>اختيار الرحالة واسم البرنامج، وأول راعٍ للموسم الأول.</li>
+   <li>اختيار موضوع الدورة التجريبية الأولى بالشكل الجديد.</li>
+   <li>أول شريكين للتفعيل: جامعة، وجهة شبابية وطنية أو دولية.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="src">
+ <div class="in">
+  <span class="tag">المصادر</span>
+  <h2 style="font-size:28px">ما بُنيت عليه الاستشارة</h2>
+  <ul class="src">
+   <li><a href="https://www.arabnews.com/node/2264326/media">Arab News: انطلاق blinx لخدمة شباب المنطقة (2023)</a></li>
+   <li><a href="https://www.newscaststudio.com/2024/12/11/vertical-video-mobile-video-broadcast-media/">NewscastStudio: الفيديو العمودي، وأكثر من 50 قصة يومياً لـ blinx (2024)</a></li>
+   <li><a href="https://www.instagram.com/blinxnow/">blinx على إنستغرام</a>، و<a href="https://www.instagram.com/menonlyshow/">للرجال فقط على إنستغرام</a> (أرقام المتابعين، ديسمبر 2026)</li>
+   <li><a href="https://en.wikipedia.org/wiki/Parts_Unknown_(TV_series)">Anthony Bourdain: Parts Unknown</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Brandon_Stanton">Brandon Stanton وHumans of New York: الجولة العالمية مع الأمم المتحدة 2014</a></li>
+   <li><a href="https://vidiq.com/youtube-stats/channel/@seekdiscomfort/videos/">vidIQ: قناة Seek Discomfort (نوفمبر 2026)</a></li>
+   <li><a href="https://podcasts.apple.com/us/podcast/people-fixing-the-world/id1177590377">BBC: People Fixing the World</a></li>
+   <li><a href="https://www.esquireme.com/culture/interviews/joe-hattab">Esquire Middle East: جو حطاب</a></li>
+   <li><a href="https://www.arageek.com/why-they-call-it-planet-of-japan">أراجيك: خواطر 5 في اليابان</a></li>
+   <li><a href="https://www.alkhaleej.ae/2026-02-19/%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D8%B9%D8%B1%D8%B6-%D8%AD%D9%84%D9%82%D8%A7%D8%AA-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D9%82%D9%84%D8%A8%D9%8A-%D8%A7%D8%B7%D9%85%D8%A3%D9%86-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9-%D8%B9%D9%84%D9%89-%D9%82%D9%86%D8%A7%D8%A9-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-6321576/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA">الخليج: الموسم التاسع من قلبي اطمأن (2026)</a></li>
+   <li><a href="https://journal.alt.ac.uk/index.php/rlt/article/download/2680/2917">Research in Learning Technology: طول الفيديو والتفاعل</a></li>
+   <li><a href="https://www.un.org/youthaffairs/en/node/31">الأمم المتحدة: استراتيجية الشباب 2030</a></li>
+   <li><a href="https://www.un.org/youthaffairs/en/node/255">الأمم المتحدة: مبادئ المشاركة الهادفة للشباب</a></li>
+   <li><a href="https://www.un.org/youthaffairs/en/node/253">الأمم المتحدة: ميثاق المستقبل وإعلان الأجيال القادمة</a></li>
+   <li><a href="https://www.unicef.org/innovation/media/5451/file">يونيسف: UPSHIFT وتحدي جيل بلا حدود</a></li>
+   <li><a href="https://gem-report-2019.unesco.org/chapter/monitoring-progress-in-sdg-4/sustainable-development-and-global-citizenship-target-4-7">اليونسكو: الغاية 4.7 والمواطنة العالمية</a></li>
+   <li><a href="https://petra.gov.jo/ar/news/%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF-%D8%A3%D9%88%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D9%88%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-2026-2030">بترا: محاور الاستراتيجية الوطنية للشباب 2026 إلى 2030</a></li>
+   <li><a href="https://petra.gov.jo/en/news/crown-prince-foundation-convenes-third-national-volunteer-ambassadors-forum">بترا: منصة «نحن» وسفراء التطوع (2026)</a></li>
+   <li><a href="https://www.arabnews.com/node/2581931">Arab News: السعودية تتجاوز مستهدف مليون متطوع</a></li>
+   <li><a href="https://al-ain.com/article/mohammed-bin-rashid-hope-makers-2025">العين الإخبارية: صناع الأمل 2025</a></li>
+   <li><a href="https://www.ashoka.org/en/collection/changemaker-skills">أشوكا: مهارات صانع التغيير</a></li>
+   <li><a href="https://hundred.org/en/innovations/design-for-change">HundrED: منهج Design for Change</a></li>
+   <li><a href="https://ardd-jo.org/wp-content/uploads/2026/02/Generation-G-Final-Report_1301.pdf">مركز النهضة العربية للديمقراطية والتنمية: تقرير Generation G (2026)</a></li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+ <div class="in">مثلث ملهم ناس · استشارة مقترحة من CoExpert · ديسمبر 2026 · الأرقام العامة منسوبة إلى مصادرها وتواريخها، والأمثلة التوضيحية معلَّمة في مواضعها.</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const panel=$('panel');
+const dot=$('dot');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro='<h3>الفكرة في جملة</h3><p>الشاب يدخل من المحتوى لأنه ممتع، ويبقى لأن الدورة تعطيه شيئاً يطبقه، ويعود لأن مشروعه صار قصة تُروى على المنصة نفسها.</p>';
+
+/* triangle corners */
+const corners={
+ content:{t:'رأس المثلث: المحتوى',p:'الباب المجاني الذي يصل به الشباب إلى المنصة. أربعة مسارات بأربعة أغراض:',l:['ريلز التوعية: للوصول، بشخصية ثابتة ومؤثرين','بودكاست الشباب: للألفة، ثلاثة مقدمين وضيف','الرحالة الملهم: للتميز، رحلات إلى صنّاع الأثر','المعرفة والمجتمع: للمصداقية، بحوث ومجتمع عالمي'],a:'#content'},
+ courses:{t:'الزاوية اليسرى: الدورات',p:'حيث يتحول المعجب إلى متعلم يملك أدوات الملهم.',l:['مقاطع عمودية مدة كل منها 3 دقائق، على الموقع فقط','أداة تطبيق بعد كل مقطع','مشروع أثر صغير في آخر الدورة يقود إلى التفعيل'],a:'#courses'},
+ act:{t:'الزاوية اليمنى: التفعيل المجتمعي',p:'حيث يصير التعلم مشروعاً يفيد المجتمع، وتصير المنصة شريكاً للدول والمنظمات.',l:['تحدي ملهم الموسمي للفرق الشبابية','نوادي ملهم في المدارس والجامعات','منح بذرة برعاية الشركات، ومرصد لقياس الأثر'],a:'#act'}
+};
+const pills=[['ريلز',130,40],['بودكاست الشباب',130,86],['الرحالة الملهم',470,40],['المعرفة والمجتمع',470,86]];
+$('pills').innerHTML=pills.map(p=>{const toX=p[1]<300?240:360;return `<g class="pill"><line x1="${p[1]<300?p[1]+62:p[1]-62}" y1="${p[2]}" x2="${toX}" y2="${p[2]<60?52:82}"/><rect x="${p[1]-62}" y="${p[2]-15}" width="124" height="30" rx="15"/><text x="${p[1]}" y="${p[2]+5}">${p[0]}</text></g>`}).join('');
+
+const mark=k=>{
+ document.querySelectorAll('.tri .node').forEach(n=>n.classList.toggle('on',n.dataset.k===k));
+ document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('hot',k==='content'));
+};
+const showCorner=k=>{
+ mark(k);
+ const c=corners[k];
+ panel.innerHTML=`<h3>${c.t}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:8px"><a href="${c.a}">اقرأ التفاصيل</a></p>`;
+};
+
+/* loop: one young person's journey */
+const P={content:[300,70],courses:[70,470],act:[530,470]};
+const steps=[
+ {k:'content',t:'1. تشاهد',p:'سارة، 17 سنة، يمرّ أمامها ريل «ملهم في دقيقة» عن حيّ في رواندا يجتمع أهله للعمل يوماً كل شهر. فتتابع الحلقة الكاملة في بودكاست الرحالة.'},
+ {k:'courses',t:'2. تتعلم',p:'من رابط الحلقة تبدأ دورة قصيرة: «ابدأ مبادرتك الأولى». مقاطع من 3 دقائق، وبعد كل مقطع أداة، وفي آخرها خطة مشروع صغير.'},
+ {k:'act',t:'3. تصنع أثراً',p:'تكوّن فريقاً من مدرستها في «تحدي ملهم»، وتطبق نسخة محلية من الفكرة في حيّها بحقيبة النسخة المحلية، وتُحتسب ساعاتها.'},
+ {k:'content',t:'4. تُروى قصتها',p:'يفوز فريقها، فترافق الرحالة في رحلته التالية، وتصير قصتها ريلاً يلهم شاباً آخر. وهنا تبدأ الحلقة من جديد.'}
+];
+let si=-1,timer=null,raf=0;
+const setDot=([x,y])=>{dot.setAttribute('cx',x);dot.setAttribute('cy',y)};
+const showStep=i=>{
+ const s=steps[i];
+ mark(s.k);
+ document.querySelectorAll('.pill').forEach(p=>p.classList.remove('hot'));
+ panel.innerHTML=`<h3>${s.t}</h3><p>${s.p}</p><p style="font-size:13.5px;color:#aab3d3;margin:0">سارة شخصية توضيحية.</p>`;
+};
+const moveTo=i=>{
+ cancelAnimationFrame(raf);
+ const from=si<0?P.content:P[steps[si].k],to=P[steps[i].k];
+ dot.style.display='';
+ if(reduce||si<0){setDot(to);si=i;showStep(i);return}
+ const t0=performance.now(),d=1100;
+ const f=now=>{const q=Math.min(1,(now-t0)/d),e=q<.5?2*q*q:1-((-2*q+2)**2)/2;setDot([from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e]);if(q<1)raf=requestAnimationFrame(f);else{si=i;showStep(i)}};
+ raf=requestAnimationFrame(f);
+};
+const stop=()=>{clearTimeout(timer);timer=null;$('play').textContent='شغّل الحلقة'};
+const advance=()=>moveTo((si+1)%steps.length);
+const auto=()=>{advance();timer=setTimeout(auto,3600)};
+$('play').addEventListener('click',()=>{if(timer){stop();return}$('play').textContent='إيقاف';auto()});
+$('next').addEventListener('click',()=>{stop();advance()});
+$('reset').addEventListener('click',()=>{stop();cancelAnimationFrame(raf);si=-1;dot.style.display='none';mark('');panel.innerHTML=intro});
+document.querySelectorAll('.tri .node').forEach(n=>{
+ n.addEventListener('click',()=>{stop();showCorner(n.dataset.k)});
+ n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();showCorner(n.dataset.k)}});
+});
+
+/* episode run bars */
+const runbar=(bar,key,parts)=>{
+ const tot=parts.reduce((a,p)=>a+p[1],0);
+ $(bar).innerHTML=parts.map(p=>`<div style="width:${p[1]/tot*100}%;background:${p[2]}" title="${p[0]}">${p[1]} د</div>`).join('');
+ $(key).innerHTML=parts.map(p=>`<li><b style="color:${p[2]}">■</b> <b>${p[0]}</b> (${p[1]} د): ${p[3]}</li>`).join('');
+};
+runbar('run2','key2',[
+ ['الافتتاح',5,'#fcd7ab','حديث المقدمين وتقديم الضيف'],
+ ['القصة',20,'#F98603','من أين بدأ الضيف وماذا واجه'],
+ ['اللحظة الفاصلة',10,'#f9a443','القرار الذي غيّر كل شيء'],
+ ['أسئلة سريعة',5,'#fcc27f','إيقاع خفيف يكشف الشخصية'],
+ ['سؤال الجمهور',5,'#f7b468','من تعليقات الحلقة السابقة'],
+ ['تحدّي الأسبوع',3,'#ffe6c7','فعل صغير يطلبه الضيف من الجمهور']
+]);
+runbar('run3','key3',[
+ ['الوصول والسؤال',5,'#fcd7ab','المكان، والسؤال الذي جاء الرحالة ليجيب عنه'],
+ ['يوم مع الضيف',15,'#F98603','حياته العادية قبل الحوار'],
+ ['الحوار الطويل',20,'#f9a443','القصة والدوافع والثمن'],
+ ['الاختبار',8,'#fcc27f','هل نجحت الفكرة؟ يجيب المستفيدون'],
+ ['الفكرة القابلة للنقل',5,'#f7b468','كيف تُطبق في مدينة عربية'],
+ ['كلمة رفيق الرحلة',2,'#ffe6c7','ما سيفعله الشاب حين يعود']
+]);
+
+/* traveler references */
+const refs=[
+ ['Parts Unknown','أنتوني بوردين على CNN. الطعام والحياة اليومية مدخل لفهم الناس. نال جائزة بيبودي 2013.','نبدأ من يوم الضيف العادي، لا من الاستوديو.'],
+ ['Humans of New York','براندون ستانتون. جولة مع الأمم المتحدة في 2014 لمدة 50 يوماً في 12 دولة منها الأردن، وكتاب من 40 دولة في 2020.','شخص واحد، قصة واحدة، وجملة تبقى.'],
+ ['Yes Theory','شعارها «ابحث عن الانزعاج». تدعو غرباء إلى مغامرات، وتنتج أفلاماً وثائقية. قناتها الثانية نحو 895 ألف مشترك (نوفمبر 2026).','الجمهور يدخل الرحلة ولا يكتفي بالمشاهدة.'],
+ ['People Fixing the World','بودكاست BBC أسبوعي من 20 إلى 25 دقيقة. يقابل أصحاب أفكار لإصلاح العالم، ويختبر هل تنجح.','نختبر الفكرة ولا نمدحها.'],
+ ['جو حطاب','صانع أفلام سفر أردني المولد نشأ في السعودية. أكثر من 9 ملايين مشترك ومليار مشاهدة بحسب إسكواير الشرق الأوسط.','معيار إنتاج عربي عالٍ، وثقة الجمهور برحالة منه.'],
+ ['خواطر 5','أحمد الشقيري. موسم كامل في اليابان يقرأ ما يراه بعين قيم الجمهور العربي.','ربط ما نراه في العالم بقيمنا، بلا وعظ.'],
+ ['قلبي اطمأن','غيث، الإمارات. 9 مواسم بمقدم بلا وجه؛ البطل هو الحالة والفعل.','الفعل داخل الحلقة، لا بعدها.'],
+ ['تحفة النظار','رحلة ابن بطوطة. الرحلة فن عربي أصيل في الكتابة والاكتشاف.','هوية «الرحلة» العربية، و«دفتر الرحلة» مكتوباً.']
+];
+$('refs').innerHTML=refs.map(r=>`<div><h4>${r[0]}</h4><p>${r[1]}</p><em>نأخذ: ${r[2]}</em></div>`).join('');
+
+/* course simulator */
+const scr=[
+ {v:1,k:'مقطع 1 من 3',h:'لماذا نؤجل ما نحبه؟',p:'الملهم يحكي آخر فكرة أجّلها سنة كاملة، وما الذي جعله يبدأ أخيراً.',t:'3:00'},
+ {v:0,k:'أداة: سؤال تأمل',h:'ما الشيء الذي أجّلته أكثر من شهر؟',p:'اكتب سطراً واحداً. يُحفظ في ملفك ويعود إليك في آخر الدورة.',t:'دقيقتان',box:'اكتب هنا'},
+ {v:1,k:'مقطع 2 من 3',h:'الخطوة الأصغر من الخوف',p:'كيف تقسم الفكرة إلى خطوة تنجزها في 20 دقيقة.',t:'3:00'},
+ {v:0,k:'أداة: تحدّي 24 ساعة',h:'أنجز الخطوة الأولى قبل الغد',p:'صوّرها أو اكتبها وارفعها هنا، فيرى فريقك ما أنجزت.',t:'حتى الغد',box:'ارفع صورة أو اكتب ما فعلت'},
+ {v:1,k:'مقطع 3 من 3',h:'من يمشي معك؟',p:'لماذا تنجح المبادرات التي تبدأ بفريق من ثلاثة.',t:'3:00'},
+ {v:0,k:'أداة: مهمة مع صديق',h:'أرسل فكرتك لصديقين',p:'اسألهما سؤالاً واحداً: هل تنضم؟ وسجّل الجواب.',t:'5 دقائق',box:'صديق 1 · صديق 2'},
+ {v:0,k:'نهاية المحور',h:'محطتك: مشروع أثر صغير',p:'لديك الآن فكرة، وخطوة أولى، وفريق. ادخل «تحدي ملهم» بفريقك.',t:'ينقلك إلى التفعيل',box:'سجّل فريقك في التحدي'}
+];
+let sc=0;
+const drawScr=()=>{
+ const s=scr[sc],el=$('screen');
+ el.className='screen'+(s.v?'':' tool');
+ el.innerHTML=`<div><div class="prog">${scr.map((_,i)=>`<i class="${i<=sc?'d':''}"></i>`).join('')}</div><div class="kind">${s.k}</div></div>${s.v?'<div class="play" aria-hidden="true"></div>':''}<div><h4>${s.h}</h4><p>${s.p}</p>${s.box?`<div class="box">${s.box}</div>`:''}<p class="time" style="margin-top:10px">${s.t}</p></div>`;
+ $('scount').textContent=`الشاشة ${sc+1} من ${scr.length}`;
+};
+$('snext').addEventListener('click',()=>{sc=(sc+1)%scr.length;drawScr()});
+$('sprev').addEventListener('click',()=>{sc=(sc-1+scr.length)%scr.length;drawScr()});
+drawScr();
+
+/* frameworks */
+const fw=[
+ ['أهداف التنمية المستدامة 2030','الغاية 4.7: معارف ومهارات المواطنة والتنمية المستدامة. والغاية 8.6: تقليل الشباب الذين هم خارج التعليم والعمل. والهدف 17: الشراكات.','كل مشروع في التحدي يُربط بهدف تنموي محدد ويُقاس أثره بلغته، فتسهل الشراكة مع الجهات.'],
+ ['استراتيجية الأمم المتحدة للشباب 2030','مرحلتها الثانية (2025 إلى 2030) تضع الشباب في قلب تسريع أهداف التنمية، وتشترط مشاركتهم الهادفة لا الشكلية.','الشباب يختارون المشكلات ويصممون الحلول ويقودون الفرق؛ والمنصة تيسّر ولا توجّه.'],
+ ['ميثاق المستقبل وإعلان الأجيال القادمة (2024)','مسؤولية الجيل الحالي تجاه الأجيال القادمة، وإشراك الشباب في القرار.','محور «مشاريع للجيل القادم» في التحدي، وتقرير سنوي يُسمع فيه صوت الشباب.'],
+ ['يونيسف: UPSHIFT وجيل بلا حدود','الابتكار الاجتماعي للشباب من 14 إلى 24 سنة: ورش وإرشاد وتمويل بذرة. ووصلت فرق أردنية إلى نهائيات التحدي العالمي.','منهج التحدي متوافق مع UPSHIFT، فيكون طريقاً محلياً إلى المسابقات الدولية.'],
+ ['اليونسكو: التربية على المواطنة العالمية','التعلم بالخدمة: أندية يحدد فيها الشباب قضايا مجتمعهم وينفذون مشاريع لها.','نوادي ملهم في المدارس والجامعات، بمنهج جاهز ومحتوى من المنصة.'],
+ ['الأردن: الاستراتيجية الوطنية للشباب 2026 إلى 2030','5 محاور و20 برنامجاً و101 مشروع (اعتُمدت المسودة في يوليو 2026 تمهيداً لإقرارها). ومنصة «نحن» للتطوع: أكثر من 250 ألف متطوع و7 ملايين ساعة. وخدمة المجتمع متطلب تخرج في جامعات عدة.','ربط المشاركة بمنصة «نحن» وبساعات الخدمة الجامعية، وعرض البرامج على وزارة الشباب ضمن محاور الاستراتيجية.'],
+ ['السعودية والإمارات','رؤية السعودية 2030: 1.75 مليون متطوع في 2025 مقابل 22.9 ألفاً في 2015. والإمارات: «صناع الأمل» استقبلت 26 ألف قصة في نسخة 2025.','فرص التحدي تُسجّل في منصات التطوع الوطنية، وأفضل القصص تُرشح لصناع الأمل.'],
+ ['القطاع الثالث: أشوكا وDesign for Change','أشوكا: مهارات صانع التغيير (التعاطف، والعمل الجماعي، والقيادة، وصناعة التغيير). وDesign for Change: أشعر، أتخيل، أفعل، أشارك.','منهج التحدي بخطوات Design for Change الأربع، وقياس المهارات بإطار أشوكا.']
+];
+$('fw').innerHTML=fw.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* programs */
+const pr=[
+ ['تحدي ملهم الموسمي','فرق من 3 إلى 6 شباب تختار مشكلة في مجتمعها، وتمشي 6 أسابيع بخطوات: أشعر، أتخيل، أفعل، أشارك. ينتهي بيوم عرض، والفائزون يرافقون الرحالة.','يخدم: الغاية 4.7 ومنهج UPSHIFT'],
+ ['نوادي ملهم','نادٍ في كل مدرسة وجامعة يقوده سفير. لقاء شهري، ومحتوى جاهز من المنصة، ونشاط يُحتسب في ساعات الخدمة.','يخدم: التعلم بالخدمة ومنصات التطوع'],
+ ['النسخة المحلية','كل فكرة من حلقات الرحالة تُجرّب في مدينة عربية مع شريك محلي، بحقيبة خطوات جاهزة، وتعود النتيجة في حلقة المتابعة.','يخدم: نقل الحلول المجرّبة'],
+ ['ساعة أثر','كل ساعة يقضيها الشاب في مشروع تُوثّق وتُربط بمنصات التطوع الوطنية، ويحصل على شهادة رقمية.','يخدم: مستهدفات التطوع الوطنية'],
+ ['منح البذرة','منح صغيرة لأفضل المشاريع، تمولها الشركات ضمن مسؤوليتها الاجتماعية برعاية معلنة، مع مرشد لكل فريق.','يخدم: ريادة الشباب والهدف 8'],
+ ['مرصد أثر الإلهام','قياس كل ما سبق بمؤشرات مربوطة بأهداف التنمية، وتقرير سنوي يغذي مسار المعرفة ويقنع الشركاء.','يخدم: الهدف 17 والمساءلة أمام الجهات']
+];
+$('prog6').innerHTML=pr.map(p=>`<div><b>${p[0]}</b><p>${p[1]}</p><small>${p[2]}</small></div>`).join('');
+
+/* ladder */
+const lad=[
+ ['مشاهد','يتابع الريلز والبودكاست.','محتوى مجاني ممتع يلفته إلى الإلهام.','فكرة تحرّكه، وباب واضح للخطوة التالية.'],
+ ['متعلم','يبدأ دورة قصيرة أو تحدّي 7 أيام.','مقاطع قصيرة وأدوات تطبيق.','مهارة وشهادة.'],
+ ['مشارك','ينضم إلى فريق في تحدي ملهم أو نادٍ.','منهج التحدي ومرشد وحقيبة النسخة المحلية.','ساعات خدمة معتمدة وتجربة عمل حقيقية.'],
+ ['قائد','يقود فريقاً أو نادياً، ويصير سفيراً.','تدريب القادة، وشبكة السفراء، ومنح البذرة.','منحة لمشروعه، وشبكة علاقات.'],
+ ['ملهم','تُروى قصته على المنصة، وقد يرافق الرحالة.','ظهور في المحتوى، ومنبر في الملتقى.','يصير هو الباب الذي يدخل منه غيره.']
+];
+let li=2;
+const drawLad=()=>{
+ $('ladder').innerHTML=lad.map((l,i)=>`<button type="button" role="tab" aria-selected="${i===li}" class="${i===li?'on':''}" data-i="${i}" style="height:${56+i*22}px">${l[0]}</button>`).join('');
+ const l=lad[li];
+ $('ldet').innerHTML=`<div><b>ماذا يفعل</b>${l[1]}</div><div><b>ماذا تقدم المنصة</b>${l[2]}</div><div><b>ماذا يكسب</b>${l[3]}</div>`;
+};
+$('ladder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;li=+b.dataset.i;drawLad();$('ladder').querySelector(`[data-i="${li}"]`).focus()});
+drawLad();
+}
+</script>
+</body>
+</html>
